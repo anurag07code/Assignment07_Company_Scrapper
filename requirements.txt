@@ -1,0 +1,6 @@
+Flask
+feedparser
+pandas
+playwright
+beautifulsoup4
+requests

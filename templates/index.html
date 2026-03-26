@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google News Scraper Dashboard</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --bg: #f8f9fa;
+            --text: #202124;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .news-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            border-left: 5px solid var(--primary);
+        }
+        .news-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .source {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+        .title {
+            font-size: 1.25rem;
+            margin: 10px 0;
+            display: block;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+        }
+        .title:hover {
+            text-decoration: underline;
+        }
+        .meta {
+            font-size: 0.8rem;
+            color: #5f6368;
+        }
+        .context {
+            font-size: 0.95rem;
+            color: #3c4043;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Real-Time Google News</h1>
+            <p>Scraped Feed for: en-ID</p>
+        </header>
+
+        {% if news %}
+            {% for item in news %}
+            <div class="news-card">
+                <div class="source">{{ item.source }}</div>
+                <a href="{{ item.link }}" class="title" target="_blank">{{ item.title }}</a>
+                <div class="meta">Published: {{ item.timedate }}</div>
+                {% if item.get('summary') or item.get('context') %}
+                <div class="context">{{ item.summary or item.context }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="news-card">
+                <p>No news found. Google might be blocking the request or class names have changed.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
